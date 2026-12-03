@@ -1,0 +1,25 @@
+{% extends "quizzes/base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>{{ title }}</h1>
+</div>
+
+<form method="post" novalidate>
+    {% csrf_token %}
+    {% for field in form %}
+    <div class="field">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% for error in field.errors %}<p class="error">{{ error }}</p>{% endfor %}
+    </div>
+    {% endfor %}
+
+    <div class="actions">
+        <a class="btn btn-light" href="{% if quiz %}{% url 'quizzes:quiz_detail' quiz.id %}{% else %}{% url 'quizzes:quiz_list' %}{% endif %}">Cancel</a>
+        <button class="btn btn-primary" type="submit">Save quiz</button>
+    </div>
+</form>
+{% endblock %}

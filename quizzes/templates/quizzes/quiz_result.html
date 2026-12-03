@@ -1,0 +1,35 @@
+{% extends "quizzes/base.html" %}
+
+{% block title %}Result – {{ quiz.title }}{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>{{ quiz.title }} – Result</h1>
+</div>
+
+<div class="score">
+    <div class="big">{{ score }} / {{ total }}</div>
+    <div class="subtitle">{{ percent }}% correct</div>
+</div>
+
+{% for r in results %}
+<div class="card">
+    <strong>{% if r.is_right %}✅{% else %}❌{% endif %} {{ forloop.counter }}. {{ r.question.text }}</strong>
+    <ul class="answers">
+        {% for choice in r.question.choices.all %}
+        <li class="{% if choice == r.correct %}correct{% elif choice == r.picked %}wrong{% endif %}">
+            {{ choice.text }}
+            {% if choice == r.picked %} — your answer{% endif %}
+            {% if choice == r.correct and not r.is_right %} — correct answer{% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+    {% if not r.picked %}<p class="error">You did not answer this question.</p>{% endif %}
+</div>
+{% endfor %}
+
+<div class="actions" style="margin-top: 20px;">
+    <a class="btn btn-primary" href="{% url 'quizzes:quiz_take' quiz.id %}">Try again</a>
+    <a class="btn btn-light" href="{% url 'quizzes:quiz_list' %}">All quizzes</a>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "quizzes/base.html" %}
+
+{% block title %}Delete {{ what }}{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>Delete {{ what }}?</h1>
+</div>
+
+<p>Are you sure you want to delete <strong>“{{ object_name }}”</strong>?</p>
+<p class="subtitle">{{ warning }} This cannot be undone.</p>
+
+<form method="post" class="actions" style="margin-top: 24px;">
+    {% csrf_token %}
+    <a class="btn btn-light" href="{% url 'quizzes:quiz_detail' quiz.id %}">Cancel</a>
+    <button class="btn btn-danger" type="submit">Yes, delete</button>
+</form>
+{% endblock %}

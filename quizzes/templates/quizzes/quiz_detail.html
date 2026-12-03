@@ -1,0 +1,46 @@
+{% extends "quizzes/base.html" %}
+
+{% block title %}{{ quiz.title }}{% endblock %}
+
+{% block content %}
+<div class="header">
+    <div>
+        <h1>{{ quiz.title }}</h1>
+        <p class="subtitle"><span class="badge">{{ quiz.subject }}</span></p>
+        {% if quiz.description %}<p class="subtitle">{{ quiz.description }}</p>{% endif %}
+    </div>
+    <div class="actions">
+        {% if questions %}
+        <a class="btn btn-primary" href="{% url 'quizzes:quiz_take' quiz.id %}">Start quiz ▶</a>
+        {% endif %}
+        <a class="btn btn-light" href="{% url 'quizzes:quiz_update' quiz.id %}">Edit</a>
+        <a class="btn btn-light" href="{% url 'quizzes:quiz_delete' quiz.id %}">Delete</a>
+    </div>
+</div>
+
+<div class="header" style="border: none; margin-bottom: 8px; padding-bottom: 0;">
+    <h2>Questions ({{ questions|length }})</h2>
+    <a class="btn btn-primary btn-sm" href="{% url 'quizzes:question_create' quiz.id %}">+ Add question</a>
+</div>
+
+{% for question in questions %}
+<div class="card">
+    <div class="card-head">
+        <strong>{{ forloop.counter }}. {{ question.text }}</strong>
+        <div class="actions">
+            <a class="btn btn-light btn-sm" href="{% url 'quizzes:question_update' question.id %}">Edit</a>
+            <a class="btn btn-light btn-sm" href="{% url 'quizzes:question_delete' question.id %}">Delete</a>
+        </div>
+    </div>
+    <ul class="answers">
+        {% for choice in question.choices.all %}
+        <li class="{% if choice.is_correct %}correct{% endif %}">
+            {{ choice.text }}{% if choice.is_correct %} ✓{% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% empty %}
+<p class="empty">No questions yet. Click “+ Add question”.</p>
+{% endfor %}
+{% endblock %}

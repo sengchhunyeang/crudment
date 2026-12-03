@@ -1,0 +1,32 @@
+{% extends "quizzes/base.html" %}
+
+{% block title %}Quizzes{% endblock %}
+
+{% block content %}
+<div class="header">
+    <div>
+        <h1>Quizzes</h1>
+        <p class="subtitle">Multiple-choice quizzes by subject.</p>
+    </div>
+    <a class="btn btn-primary" href="{% url 'quizzes:quiz_create' %}">+ New quiz</a>
+</div>
+
+{% for quiz in quizzes %}
+<div class="card">
+    <div class="card-head">
+        <div>
+            <a class="title" href="{% url 'quizzes:quiz_detail' quiz.id %}">{{ quiz.title }}</a>
+            <div class="meta">
+                <span class="badge">{{ quiz.subject }}</span>
+                &nbsp;{{ quiz.question_count }} question{{ quiz.question_count|pluralize }}
+            </div>
+        </div>
+        {% if quiz.question_count %}
+        <a class="btn btn-primary btn-sm" href="{% url 'quizzes:quiz_take' quiz.id %}">Start ▶</a>
+        {% endif %}
+    </div>
+</div>
+{% empty %}
+<p class="empty">No quizzes yet. Click “+ New quiz” to create one.</p>
+{% endfor %}
+{% endblock %}

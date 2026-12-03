@@ -53,6 +53,25 @@
             color: var(--brand-darker);
         }
 
+        .header-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-quiz {
+            color: var(--brand-darker);
+            background-color: var(--brand-soft);
+            border: 1px solid var(--brand-tint);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .btn-quiz:hover {
+            background-color: var(--brand-tint);
+        }
+
         .btn-add {
             background-color: var(--brand-dark);
             color: #fff;
@@ -261,7 +280,10 @@
     <div class="container">
         <div class="header">
             <h1>{{ title }}</h1>
-            <a class="btn-add" href="{% url 'students:student_create' %}">+ Add student</a>
+            <div class="header-actions">
+                <a class="btn-quiz" href="{% url 'quizzes:app' %}">Quizzes</a>
+                <a class="btn-add" href="{% url 'students:student_create' %}">+ Add student</a>
+            </div>
         </div>
 
         <form class="search-form" method="get" action="{% url 'students:student_list' %}">

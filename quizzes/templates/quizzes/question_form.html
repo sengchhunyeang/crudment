@@ -1,0 +1,58 @@
+{% extends "quizzes/base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="header">
+    <div>
+        <h1>{{ title }}</h1>
+        <p class="subtitle">Quiz: {{ quiz.title }}</p>
+    </div>
+</div>
+
+<form method="post" novalidate>
+    {% csrf_token %}
+
+    <div class="field">
+        <label for="{{ form.text.id_for_label }}">{{ form.text.label }}</label>
+        {{ form.text }}
+        {% for error in form.text.errors %}<p class="error">{{ error }}</p>{% endfor %}
+    </div>
+
+    <span class="label">Answers <span class="subtitle">(tick the correct one)</span></span>
+
+    {{ formset.management_form }}
+    {% if formset.non_form_errors %}
+    <div class="form-errors">{{ formset.non_form_errors|join:" " }}</div>
+    {% endif %}
+
+    <div class="answer-rows">
+        {% for f in formset %}
+        <div class="answer-row">
+            {{ f.id }}
+            <span class="num">{{ forloop.counter }}</span>
+            {{ f.text }}
+            <label class="tick" title="Correct answer">{{ f.is_correct }} Correct</label>
+            {% if f.instance.pk %}
+            <label class="tick remove" title="Remove this answer">{{ f.DELETE }} Remove</label>
+            {% endif %}
+        </div>
+        {% for error in f.text.errors %}<p class="error">Answer {{ forloop.parentloop.counter }}: {{ error }}</p>{% endfor %}
+        {% endfor %}
+    </div>
+
+    <div class="actions" style="margin-top: 24px;">
+        <a class="btn btn-light" href="{% url 'quizzes:quiz_detail' quiz.id %}">Cancel</a>
+        <button class="btn btn-primary" type="submit">Save question</button>
+    </div>
+</form>
+
+<style>
+    .answer-rows { display: grid; gap: 8px; margin-top: 6px; }
+    .answer-row { display: flex; align-items: center; gap: 10px; }
+    .answer-row .num { width: 22px; color: var(--muted); font-weight: 600; text-align: right; }
+    .answer-row input[type="text"] { flex: 1; min-width: 0; }
+    .tick { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); white-space: nowrap; cursor: pointer; }
+    .tick.remove { color: var(--bad); }
+</style>
+{% endblock %}
