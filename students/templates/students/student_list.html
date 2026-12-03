@@ -362,28 +362,63 @@
     </div>
 
     <script>
-        // Live search: filter the list as you type, no Search button needed
+        // Single page: search, pagination and Clear swap only the #results box - no full page refresh
         const input = document.querySelector(".search-input");
         const clearBtn = document.querySelector(".btn-clear");
         const results = document.getElementById("results");
         let timer;
 
+        // Fetch a URL, take its #results part, and put it into this page
+        function loadResults(url, addToHistory) {
+            results.style.opacity = "0.5"; // small "loading" hint
+            fetch(url)
+                .then(function (response) { return response.text(); })
+                .then(function (html) {
+                    const page = new DOMParser().parseFromString(html, "text/html");
+                    results.innerHTML = page.getElementById("results").innerHTML;
+                    results.style.opacity = "";
+                    // keep the address bar in sync (pushState = Back button works)
+                    if (addToHistory) history.pushState(null, "", url);
+                    else history.replaceState(null, "", url);
+                    const q = new URL(url, location.href).searchParams.get("q") || "";
+                    input.value = q;
+                    clearBtn.hidden = !q;
+                });
+        }
+
+        // 1. Live search while typing
         input.addEventListener("input", function () {
             clearTimeout(timer);
             // wait 300ms after the last key so we don't send a request per letter
             timer = setTimeout(function () {
                 const q = input.value.trim();
-                const url = q ? "?q=" + encodeURIComponent(q) : location.pathname;
-
-                fetch(url)
-                    .then(function (response) { return response.text(); })
-                    .then(function (html) {
-                        const page = new DOMParser().parseFromString(html, "text/html");
-                        results.innerHTML = page.getElementById("results").innerHTML;
-                        history.replaceState(null, "", url); // keep the URL in sync
-                        clearBtn.hidden = !q;
-                    });
+                loadResults(q ? "?q=" + encodeURIComponent(q) : location.pathname, false);
             }, 300);
+        });
+
+        // Pressing Enter should not reload the page either
+        document.querySelector(".search-form").addEventListener("submit", function (e) {
+            e.preventDefault();
+        });
+
+        // 2. Pagination links (they are inside #results, so listen on #results)
+        results.addEventListener("click", function (e) {
+            const link = e.target.closest(".pagination a");
+            if (!link) return;
+            e.preventDefault();
+            loadResults(link.href, true);
+            results.scrollIntoView({ behavior: "smooth" });
+        });
+
+        // 3. Clear button
+        clearBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            loadResults(location.pathname, true);
+        });
+
+        // 4. Browser Back / Forward buttons
+        window.addEventListener("popstate", function () {
+            loadResults(location.href, false);
         });
     </script>
 </body>
