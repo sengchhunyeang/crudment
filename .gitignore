@@ -1,0 +1,17 @@
+.neon
+node_modules/
+.env.local
+
+# Python
+venv/
+__pycache__/
+*.pyc
+staticfiles/
+
+# Local database & secrets
+db.sqlite3
+.env
+.env.*
+
+# Vercel
+.vercel/

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <style>
+        :root {
+            /* Dark-yellow brand palette */
+            --brand: #b8860b;
+            --brand-dark: #8a6508;
+            --brand-darker: #6f5106;
+            --brand-soft: #fdf6e3;
+            --brand-tint: #f3e6bf;
+            --brand-ring: rgba(184, 134, 11, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 16px;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background-color: #f8f5ec;
+            color: #333;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 24px 32px;
+            border-radius: 10px;
+            border-top: 4px solid var(--brand);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--brand-tint);
+            padding-bottom: 16px;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 26px;
+            color: var(--brand-darker);
+        }
+
+        .btn-add {
+            background-color: var(--brand-dark);
+            color: #fff;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+
+        .btn-add:hover {
+            background-color: var(--brand-darker);
+        }
+
+        .student-list {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .student-list th,
+        .student-list td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid #eef0f3;
+        }
+
+        .student-list th {
+            background-color: var(--brand-soft);
+            color: var(--brand-dark);
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .student-list tbody tr {
+            transition: background-color 0.2s;
+        }
+
+        .student-list tbody tr:hover {
+            background-color: var(--brand-soft);
+        }
+
+        .student-list tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .id-cell {
+            color: #94a3b8;
+            width: 60px;
+        }
+
+        .score-badge {
+            background-color: #dcfce7;
+            color: #166534;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .student-list a {
+            color: var(--brand-dark);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .student-list a:hover {
+            text-decoration: underline;
+        }
+
+        .class-badge {
+            background-color: var(--brand-soft);
+            color: var(--brand-dark);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 13px;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 24px;
+        }
+
+        .pagination-box {
+            display: flex;
+            align-items: center;
+            border: 1px solid #f0f0f0;
+            border-radius: 4px;
+        }
+
+        .pagination .arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 44px;
+            color: var(--brand-dark);
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .pagination .arrow.prev {
+            border-right: 1px solid #f0f0f0;
+        }
+
+        .pagination .arrow.next {
+            border-left: 1px solid #f0f0f0;
+        }
+
+        .pagination .arrow.disabled {
+            color: #c4c4c4;
+            pointer-events: none;
+        }
+
+        .pagination .pages {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 0 12px;
+        }
+
+        .pagination .page {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 28px;
+            height: 28px;
+            padding: 0 6px;
+            color: var(--brand-dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            border-radius: 2px;
+        }
+
+        .pagination a.page:hover {
+            background-color: var(--brand-soft);
+        }
+
+        .pagination .page.active {
+            background-color: var(--brand-dark);
+            color: #fff;
+        }
+
+        .pagination .ellipsis {
+            color: #9ca3af;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 0;
+            padding: 8px 12px;
+            font-size: 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--brand);
+            box-shadow: 0 0 0 3px var(--brand-ring);
+        }
+
+        .btn-clear {
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-clear {
+            background-color: #fff;
+            color: #64748b;
+            border: 1px solid #d1d5db;
+        }
+
+        .btn-clear:hover {
+            background-color: #f8fafc;
+        }
+
+        .search-result {
+            margin: 0 0 12px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .empty {
+            color: #888;
+            font-style: italic;
+            text-align: center !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>{{ title }}</h1>
+            <a class="btn-add" href="{% url 'students:student_create' %}">+ Add student</a>
+        </div>
+
+        <form class="search-form" method="get" action="{% url 'students:student_list' %}">
+            <input class="search-input" type="search" name="q" value="{{ q }}"
+                placeholder="Search by ID, name or class..." autocomplete="off">
+            <a class="btn-clear" href="{% url 'students:student_list' %}" {% if not q %}hidden{% endif %}>Clear</a>
+        </form>
+
+        <!-- Everything inside #results is replaced while you type -->
+        <div id="results">
+        {% if q %}
+        <p class="search-result">
+            Found {{ page_obj.paginator.count }} student{{ page_obj.paginator.count|pluralize }} for "<strong>{{ q }}</strong>"
+        </p>
+        {% endif %}
+
+        <table class="student-list">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Student Name</th>
+                    <th>Class</th>
+                    <th>Score</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td class="id-cell">{{ student.id }}</td>
+                    <td>
+                        <a href="{% url 'students:student_detail' student.id %}">
+                            {{ student.name }}
+                        </a>
+                    </td>
+                    <td><span class="class-badge">{{ student.class_name }}</span></td>
+                    <td><span class="score-badge">{{ student.score }}</span></td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="empty">{% if q %}No students match your search.{% else %}No students yet.{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% if page_obj.paginator.num_pages > 1 %}
+        <nav class="pagination" aria-label="Student pages">
+            <div class="pagination-box">
+                {% if page_obj.has_previous %}
+                <a class="arrow prev" href="?page={{ page_obj.previous_page_number }}{% if q %}&q={{ q|urlencode }}{% endif %}" aria-label="Previous page">&#8249;</a>
+                {% else %}
+                <span class="arrow prev disabled">&#8249;</span>
+                {% endif %}
+
+                <div class="pages">
+                    {% for num in page_range %}
+                        {% if num == page_obj.number %}
+                        <span class="page active">{{ num }}</span>
+                        {% elif num == page_obj.paginator.ELLIPSIS %}
+                        <span class="page ellipsis">{{ num }}</span>
+                        {% else %}
+                        <a class="page" href="?page={{ num }}{% if q %}&q={{ q|urlencode }}{% endif %}">{{ num }}</a>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+
+                {% if page_obj.has_next %}
+                <a class="arrow next" href="?page={{ page_obj.next_page_number }}{% if q %}&q={{ q|urlencode }}{% endif %}" aria-label="Next page">&#8250;</a>
+                {% else %}
+                <span class="arrow next disabled">&#8250;</span>
+                {% endif %}
+            </div>
+        </nav>
+        {% endif %}
+        </div>
+    </div>
+
+    <script>
+        // Live search: filter the list as you type, no Search button needed
+        const input = document.querySelector(".search-input");
+        const clearBtn = document.querySelector(".btn-clear");
+        const results = document.getElementById("results");
+        let timer;
+
+        input.addEventListener("input", function () {
+            clearTimeout(timer);
+            // wait 300ms after the last key so we don't send a request per letter
+            timer = setTimeout(function () {
+                const q = input.value.trim();
+                const url = q ? "?q=" + encodeURIComponent(q) : location.pathname;
+
+                fetch(url)
+                    .then(function (response) { return response.text(); })
+                    .then(function (html) {
+                        const page = new DOMParser().parseFromString(html, "text/html");
+                        results.innerHTML = page.getElementById("results").innerHTML;
+                        history.replaceState(null, "", url); // keep the URL in sync
+                        clearBtn.hidden = !q;
+                    });
+            }, 300);
+        });
+    </script>
+</body>
+
+</html>
