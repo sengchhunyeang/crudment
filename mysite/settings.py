@@ -138,6 +138,21 @@ USE_TZ = True
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
+# Print errors (with traceback) to the console, so they show up in Vercel -> Logs
+# even when DEBUG is off and the browser only shows "Server Error (500)".
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {"console": {"class": "logging.StreamHandler"}},
+    "loggers": {"django": {"handlers": ["console"], "level": "ERROR"}},
+}
+
+if ON_VERCEL and not os.environ.get("DATABASE_URL"):
+    import logging
+    logging.getLogger("django").error(
+        "DATABASE_URL is not set on Vercel - add it in Project -> Settings -> Environment Variables."
+    )
+
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
